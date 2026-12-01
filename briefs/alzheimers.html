@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Predicting Alzheimer’s risk and the cost of late detection · Research brief</title>
+<link rel="stylesheet" href="brief.css">
+<style>:root{--c:#b5452f}</style>
+</head><body><main>
+<p class="kicker">Research brief · Health data science</p>
+<h1>Predicting Alzheimer’s risk and the cost of late detection</h1>
+<p class="by">Research brief by <b>Giang Pham</b> · Lawrence Datathon · 🏆 1st place</p>
+<p class="based">Based on the winning datathon project by Team Baklava: Giang Pham, Sabin and Idil.</p>
+<hr>
+<div class="nums"><div><b>96.5%</b>model accuracy</div><div><b>93.4%</b>recall for Alzheimer’s</div><div><b>κ = .92</b>agreement beyond chance</div><div><b>1st</b>place</div></div>
+<dl class="glance"><dt>Question</dt><dd>Which factors are linked to an Alzheimer’s diagnosis, and how well does current healthcare use match patients’ needs?</dd><dt>Design</dt><dd>Statistical tests to choose predictors, then a random-forest classifier; a separate analysis of ER visits, readmissions and payment sources</dd><dt>Data</dt><dd>Patient records (demographics, lifestyle, medical history, cognitive and functional scores) plus state-level healthcare-use data</dd><dd class="key">Key finding: cognitive and functional scores were the strongest warning signs, and payment source differed by diagnosis, pointing to early detection as a lever on cost.</dd></dl>
+<h2>Why it matters</h2>
+<p>Alzheimer’s is often diagnosed late, when care is most expensive and least effective. Knowing which signs matter most, and where the healthcare system falls short, helps target screening and funding.</p>
+<h2>What we did</h2>
+<ul>
+<li>Compared diagnosed and undiagnosed patients, using chi-square tests for categories and correlations for numbers, and kept only significant predictors (hypothesis-driven feature selection).</li>
+<li>Trained a random-forest classifier and tested it on held-out patients.</li>
+<li>Normalized ER rates across states and tested whether payment source differed by diagnosis.</li>
+</ul>
+<h2>What we found</h2>
+<figure><div data-chart="datConfusion"></div><figcaption>Results on held-out test patients: 10 missed diagnoses and 5 false alarms.</figcaption></figure>
+<ul>
+<li><b>Cognitive and functional scores led.</b> Memory test scores, daily-living activities and functional assessments were much lower in diagnosed patients.</li>
+<li><b>Education protects.</b> Diagnosis rates fell as education rose, which fits cognitive reserve theory.</li>
+<li><b>Lifestyle mattered less than expected.</b> Sleep and diet were slightly worse in diagnosed patients; activity and smoking showed no clear difference.</li>
+<li><b>Cost.</b> Payment source differed significantly by diagnosis.</li>
+</ul>
+<h2>Reading the model honestly</h2>
+<ul>
+<li>About two-thirds of patients were negative, so a model that always says “no” scores 64.6%. We compared against that baseline, not just raw accuracy.</li>
+<li>For screening, the 10 missed diagnoses matter more than the 5 false alarms.</li>
+<li>Next: cross-validation, and checking accuracy across ethnic and education groups before any real use.</li>
+</ul>
+<div class="take"><b>Takeaway</b>High accuracy isn’t enough. Compare to a baseline, look at which errors you make, and check fairness across groups before a model is used on people.</div>
+<footer><span>Short version, simplified for a general audience. Full slides: research page of the portfolio.</span><span>Giang Pham · thaogiangphamm@gmail.com</span></footer>
+</main><script src="../charts.js"></script></body></html>

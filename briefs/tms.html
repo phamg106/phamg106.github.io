@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the brain learns from a single movement error · Research brief</title>
+<link rel="stylesheet" href="brief.css">
+<style>:root{--c:#2f6f9f}</style>
+</head><body><main>
+<p class="kicker">Research brief · Motor neuroscience</p>
+<h1>How the brain learns from a single movement error</h1>
+<p class="by"><b>Giang T. Pham</b>, Hung-Shao Cheng, Ph.D., Ben Parrell, Ph.D., Caroline A. Niziolek, Ph.D. · Waisman Center, UW–Madison · 2025</p>
+<p class="based">Short version of the poster <i>How the Brain Learns From Sensory Errors: Examining the Role of Movement Planning on Implicit Sensorimotor Adaptation through Transcranial Magnetic Stimulation</i>.</p>
+<hr>
+<div class="nums"><div><b>10</b>participants</div><div><b>960</b>trials each</div><div><b>3 × 2</b>stimulation × active/sham</div><div><b>10+</b>TMS sessions run</div></div>
+<dl class="glance"><dt>Question</dt><dd>Does disrupting movement planning reduce the automatic (implicit) learning that happens after a single error?</dd><dt>Design</dt><dd>Within-subjects reaching task with a rotated cursor; single-pulse TMS over premotor cortex during planning, during execution, or not at all, in active and sham blocks</dd><dt>Sample</dt><dd>10 right-handed adults with no known neurological or motor disorders</dd><dd class="key">Key finding: people kept adapting in every condition. Stimulation did not reduce learning, and EMG suggested the pulses may have excited nearby motor cortex.</dd></dl>
+<h2>Why it matters</h2>
+<p>Every time a movement goes slightly wrong, the brain compares what it expected with what happened and adjusts the next movement. Studies in monkeys suggested that disrupting movement <i>planning</i> reduces this learning, but they couldn’t separate deliberate strategy from automatic recalibration. Understanding the automatic part matters for rehabilitation after stroke and for speech motor disorders.</p>
+<h2>What we did</h2>
+<ul>
+<li>Participants reached to targets while the on-screen cursor was sometimes rotated. They were told to ignore the cursor, which isolates implicit learning.</li>
+<li>Trials came in 320 triplets (before, during and after the error). Learning = hand angle after the error minus hand angle before it.</li>
+<li>Single-pulse TMS was delivered over dorsal premotor cortex during planning, during execution, or not at all, with sham blocks as a control.</li>
+<li>EMG checked whether stimulation evoked muscle responses. Analysis ran in MATLAB, R and Python.</li>
+</ul>
+<h2>What we found</h2>
+<figure><img src="../images/tms-poster-hd.jpg" alt="TMS poster"><figcaption>Full poster with methods and single-trial learning results by condition.</figcaption></figure>
+<ul>
+<li><b>Learning happened in every condition.</b> Stimulation during planning or execution didn’t reduce single-trial learning, so the data so far don’t support the hypothesis.</li>
+<li><b>The manipulation may not have worked as intended.</b> EMG showed possible motor-evoked potentials, suggesting nearby motor cortex was excited rather than premotor activity being disrupted.</li>
+</ul>
+<h2>Limits and next steps</h2>
+<ul>
+<li>Ten participants is a small sample for a within-subjects TMS design.</li>
+<li>Coil placement and intensity need refining so stimulation targets premotor cortex without spreading to motor cortex.</li>
+</ul>
+<div class="take"><b>Takeaway</b>Report a null result honestly, and check whether the manipulation did what you intended before concluding anything.</div>
+<footer><span>Short version, simplified for a general audience. Full poster: research page of the portfolio.</span><span>Giang Pham · thaogiangphamm@gmail.com</span></footer>
+</main><script src="../charts.js"></script></body></html>

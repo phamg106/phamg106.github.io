@@ -1,0 +1,256 @@
+###################################################################################
+# Customer Spending Behavior Insights — STAT 205 final project (Shiny app)
+# Giang Pham, Lawrence University
+# Run with:  shiny::runApp("shiny-app")
+###################################################################################
+
+library(shiny)
+library(tidyverse)   # dplyr, ggplot2, readr ...
+library(leaflet)     # interactive map
+library(wordcloud2)  # word cloud
+library(DT)          # interactive table
+library(gganimate)   # animated bar chart
+library(gifski)      # GIF renderer for gganimate
+
+################################################################################
+# Load and preprocess dataset
+
+customer_data <- read.csv("customer_data.csv")
+
+# Preprocess customer_data
+customer_data <- customer_data %>%
+  mutate(
+    income_group = case_when(
+      income < 20000 ~ "Low (<20000)",
+      income >= 20000 & income <= 40000 ~ "Middle (20000-40000)",
+      income > 40000 ~ "High (>40000)"
+    ),
+    age_group = case_when(
+      age >= 18 & age <= 25 ~ "18-25",
+      age >= 26 & age <= 35 ~ "26-35",
+      age >= 36 ~ "36 and above"
+    )
+  ) %>%
+  filter(!is.na(age_group)) 
+
+# Define region coordinates for the interactive map
+region_coordinates <- data.frame(
+  region = c("East", "West", "North", "South"),
+  lat = c(37.5, 36.7, 44.0, 31.0),
+  lng = c(-75.0, -120.0, -93.0, -90.0)
+)
+
+# UI
+ui <- fluidPage(
+  titlePanel("Customer Spending Behavior Insights"),
+  sidebarLayout(
+    sidebarPanel(
+      h3("Filter Options"),
+      selectInput("age_group", "Select Age Group:",
+                  choices = c("All", unique(customer_data$age_group))),
+      selectInput("income_group", "Select Income Group:",
+                  choices = c("All", unique(customer_data$income_group))),
+      selectInput("education", "Select Education Level:",
+                  choices = c("All", unique(customer_data$education))),
+      selectInput("gender", "Select Gender:",
+                  choices = c("All", unique(customer_data$gender)))
+    ),
+    mainPanel(
+      tabsetPanel(
+        tabPanel(
+          "Buying Behavior Insights",
+          fluidRow(column(12, wordcloud2Output("wordCloud"))),
+          fluidRow(column(12, plotOutput("categoryPlot")))
+        ),
+        tabPanel(
+          "Total Spending Distribution",
+          plotOutput("circularBarplot")
+        ),
+        tabPanel(
+          "Regional Spending Patterns",
+          leafletOutput("regionSpendingMap")
+        ),
+        tabPanel(
+          "Summary Table",
+          DT::dataTableOutput("summaryTable")
+        ),
+        tabPanel(
+          "Satisfaction Animation",
+          imageOutput("satisfactionAnimation") 
+        )
+      )
+    )
+  )
+)
+
+# Server
+server <- function(input, output) {
+  
+  # Filtered Data Based on Input
+  filtered_data <- reactive({
+    data <- customer_data
+    if (input$age_group != "All") {
+      data <- data %>% filter(age_group == input$age_group)
+    }
+    if (input$income_group != "All") {
+      data <- data %>% filter(income_group == input$income_group)
+    }
+    if (input$education != "All") {
+      data <- data %>% filter(education == input$education)
+    }
+    if (input$gender != "All") {
+      data <- data %>% filter(gender == input$gender)
+    }
+    data
+  })
+  
+
+  # Bar Plot for Purchase Frequency Insights
+  output$categoryPlot <- renderPlot({
+    data <- filtered_data() %>%
+      group_by(product_category) %>%
+      summarise(frequency = n()) %>%
+      mutate(percentage = (frequency / sum(frequency)) * 100)
+    
+    ggplot(data, aes(x = reorder(product_category, -percentage), y = percentage)) +
+      geom_bar(stat = "identity", fill = "#4682B4", alpha = 0.9) + 
+      geom_text(aes(label = paste0(round(percentage, 1), "%")), 
+                vjust = -0.5, size = 4, color = "black", fontface = "bold") + 
+      labs(
+        title = "Percentage of Purchases by Product Category", 
+        x = "Product Category", 
+        y = "Percentage of Total Purchases" 
+      ) +
+      theme_minimal() +
+      theme(
+        plot.title = element_text(size = 18, face = "bold", hjust = 0.5, color = "#2F4F4F"), 
+        axis.title.x = element_text(size = 14, face = "bold", color = "#2F4F4F"), 
+        axis.title.y = element_text(size = 14, face = "bold", color = "#2F4F4F"), 
+        axis.text.x = element_text(size = 12, angle = 45, hjust = 1, color = "#2F4F4F"), 
+        axis.text.y = element_text(size = 12, color = "#2F4F4F"), 
+        panel.grid.major = element_line(color = "gray80", linewidth = 0.5), 
+        panel.grid.minor = element_blank() 
+      )
+  })
+  
+  
+  # Word Cloud for Purchase Frequency Insights
+  output$wordCloud <- renderWordcloud2({
+    data <- filtered_data() %>%
+      group_by(product_category) %>%
+      summarise(frequency = n()) %>%
+      mutate(percentage = (frequency / sum(frequency)) * 100)
+    
+    wordcloud2::wordcloud2(
+      data.frame(word = data$product_category, freq = data$percentage),
+      size = 0.5, color = "random-dark", shape = "circle"
+    )
+  })
+  
+  # Circular Barplot
+  output$circularBarplot <- renderPlot({
+    data <- filtered_data() %>%
+      group_by(product_category) %>%
+      summarise(total_spending = sum(purchase_amount, na.rm = TRUE))
+    
+    ggplot(data, aes(x = product_category, y = total_spending, fill = total_spending)) +
+      geom_bar(stat = "identity", width = 1, color = "black", alpha = 0.8) +
+      coord_polar(theta = "x") +
+      scale_fill_gradient(low = "lightblue", high = "darkblue") +
+      labs(
+        title = "Distribution of Total Spending by Category",
+        x = NULL,
+        y = "Total Spending (USD)",
+        fill = "Spending Amount (USD)"
+      ) +
+      theme_minimal() +
+      theme(
+        axis.title.y = element_text(face = "bold", color = "black"),
+        plot.title = element_text(face = "bold", hjust = 0.5, color = "darkblue", margin = margin(b = 20))
+      )
+  })
+  
+  # Interactive Map
+  output$regionSpendingMap <- renderLeaflet({
+    data <- filtered_data() %>%
+      group_by(region) %>%
+      summarise(total_spending = sum(purchase_amount, na.rm = TRUE)) %>%
+      left_join(region_coordinates, by = "region")
+    
+    leaflet(data) %>%
+      addTiles() %>%
+      addCircleMarkers(
+        lat = ~lat, lng = ~lng,
+        radius = ~sqrt(total_spending) / 10000 + 10,
+        color = ~ifelse(region == "East", "red", 
+                        ifelse(region == "West", "green", 
+                               ifelse(region == "North", "blue", "orange"))),
+        fillOpacity = 0.7,
+        label = ~paste0(region, ": $", formatC(total_spending, format = "f", big.mark = ",")),
+        popup = ~paste0("<b>Region:</b> ", region, "<br><b>Total Spending:</b> $", formatC(total_spending, format = "f", big.mark = ","))
+      ) %>%
+      setView(lng = -95, lat = 37, zoom = 4)
+  })
+  
+  # Summary Table
+  output$summaryTable <- DT::renderDataTable({
+    data <- filtered_data() %>%
+      group_by(product_category) %>%
+      summarise(
+        mean_purchase_amount = round(mean(purchase_amount, na.rm = TRUE), 2),
+        number_of_purchases = n(),
+        average_satisfaction = round(mean(satisfaction_score, na.rm = TRUE), 2)
+      ) %>%
+      rename(
+        "Product Category" = product_category,
+        "Mean Purchase Amount (USD)" = mean_purchase_amount,
+        "Number of Purchases" = number_of_purchases,
+        "Average Satisfaction Score" = average_satisfaction
+      )
+    
+    DT::datatable(
+      data,
+      options = list(pageLength = 10),
+      caption = htmltools::tags$caption(
+        style = 'caption-side: top; text-align: center; font-size: 16px; font-weight: bold;',
+        "Detailed Summary of Customer Purchases and Satisfaction by Category"
+      )
+    )
+  })
+  
+  # Satisfaction Animation
+  output$satisfactionAnimation <- renderImage({
+    data <- filtered_data() %>%
+      group_by(loyalty_status, purchase_frequency) %>%
+      summarise(mean_satisfaction = mean(satisfaction_score, na.rm = TRUE), .groups = "drop")
+    
+    p <- ggplot(data, aes(x = loyalty_status, y = mean_satisfaction, fill = purchase_frequency)) +
+      geom_col(position = "dodge", alpha = 0.9) +
+      labs(
+        title = "Satisfaction Scores Over Status",
+        x = "Loyalty Status",
+        y = "Mean Satisfaction Score",
+        fill = "Purchase Frequency"
+      ) +
+      scale_fill_manual(values = c("frequent" = "#1f77b4", "occasional" = "#ff7f0e", "rare" = "#2ca02c")) +
+      theme_minimal() +
+      theme(
+        plot.title = element_text(size = 18, face = "bold"),
+        axis.title.x = element_text(size = 14, face = "bold"),
+        axis.title.y = element_text(size = 14, face = "bold"),
+        legend.position = "bottom"
+      ) +
+      transition_states(loyalty_status, transition_length = 2, state_length = 1) +
+      ease_aes('cubic-in-out')
+    
+    # Save animation as a temporary GIF file
+    anim_file <- tempfile(fileext = ".gif")
+    anim_save(anim_file, animate(p, nframes = 100, fps = 10, duration = 10))
+    
+    # Return the GIF file to the UI
+    list(src = anim_file, contentType = 'image/gif', alt = "Satisfaction Animation")
+  }, deleteFile = TRUE)
+}
+
+# Run the App
+shinyApp(ui = ui, server = server)

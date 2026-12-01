@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Beyond Belief · Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="poster.css"><style>:root{--c:#2f5fbf}</style></head>
+<body><div class="poster">
+<header>
+  <div>
+    <h1>Beyond Belief: Self-Perceived Leadership Doesn't Predict Leadership Behavior, but Being Watched Does</h1>
+    <div class="by"><b>Giang T. Pham</b>, Josiah Holmes, Kylan Arndt · Department of Psychology, Lawrence University</div>
+  </div>
+  <div class="venue"><b>Research Methods · 2025</b>2 × 2 mixed-design experiment<br>N = 24 · behavioral coding + surveys</div>
+</header>
+<div class="cols">
+  <div class="col">
+    <div class="box">
+      <h2>Research question</h2>
+      <p class="big">Do people who <i>see themselves</i> as leaders actually <i>act</i> like leaders, and does being observed change that?</p>
+    </div>
+    <div class="box">
+      <h2>Why it matters</h2>
+      <p>Organizations hire, train and promote using self-reports. If self-belief doesn't turn into behavior, those decisions rest on the wrong signal. Social facilitation theory predicts that being watched amplifies each person's dominant response (Zajonc, 1965).</p>
+      <ul style="margin-top:8px">
+        <li><b>H1</b> High self-perception → more observed leadership</li>
+        <li><b>H2</b> Camera on → more observed leadership</li>
+        <li><b>H3</b> Self-perception × camera interaction</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Design</h2>
+      <div data-chart="leadDesign"></div>
+      <p class="caption">A confederate peer waited about 1 minute before helping, to leave room for initiative. Coders were blind to self-report scores.</p>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="box">
+      <h2>Result 1 · Being watched changed behavior</h2>
+      <div data-chart="leadCamera"></div>
+      <p>Observed leadership rose with the camera on. The effect was small but consistent across participants. <b>H2 supported.</b></p>
+    </div>
+    <div class="box">
+      <h2>Result 2 · Self-view tracked feelings, not behavior</h2>
+      <div data-chart="leadCorr"></div>
+      <p>Self-perception predicted how people <i>felt</i> about the task, but not what coders saw them do (<span class="mono">F = 0.13, p = .72</span>), with no interaction (<span class="mono">F = 0.48</span>). <b>H1 and H3 not supported.</b></p>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="box">
+      <h2>Measurement</h2>
+      <table>
+        <tr><th>Instrument</th><th>Items</th><th style="text-transform:none">α</th></tr>
+        <tr><td>Leadership self-perception (adapted from Northouse)</td><td>12</td><td><b>.89</b></td></tr>
+        <tr><td>Self-efficacy filler (Schwarzer) to mask the hypothesis</td><td>5</td><td>.71</td></tr>
+        <tr><td>Post-task reflection</td><td>18</td><td>.72</td></tr>
+        <tr><td>Behavioral coding scheme, inter-rater</td><td>11 dims</td><td>.69</td></tr>
+      </table>
+      <p class="caption">I built the 11-dimension coding scheme (task, relational and engaging leadership) from Lord's functional coding system and the Engaging Leadership Scale.</p>
+    </div>
+    <div class="box hi">
+      <h2>Takeaway</h2>
+      <p class="big" style="font-size:20px">A scale can be highly reliable (α = .89) and still fail to predict what people do. Pair self-report with behavioral data.</p>
+    </div>
+    <div class="box">
+      <h2>Limitations → next study</h2>
+      <ul>
+        <li><b>Median split</b> → model self-perception continuously (mixed-effects regression)</li>
+        <li><b>N = 24</b> → a-priori power analysis for the interaction</li>
+        <li><b>Camera + experimenters</b> → a single-source manipulation (remote observer)</li>
+        <li><b>Tangrams reward solo work</b> → an open-ended negotiation task</li>
+      </ul>
+    </div>
+  </div>
+</div>
+<footer><span>Statistics: 2 × 2 mixed ANOVA; exploratory Pearson correlations. Full paper at the portfolio link.</span><span>Contact: thaogiangphamm@gmail.com</span></footer>
+</div>
+<script src="../charts.js"></script>
+</body></html>

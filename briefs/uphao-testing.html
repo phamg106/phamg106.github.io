@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Uphao User Testing, Round 1: Findings and Decisions</title>
+<link rel="stylesheet" href="brief.css">
+<style>
+  :root { --c: #0b7fb3 }
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; margin: 4px 0 10px; break-inside: auto }
+  th { text-align: left; background: #eef5f9; color: #0b5f86; font-weight: 700; padding: 5px 6px; border-bottom: 1px solid #cfe0ea }
+  td { padding: 5px 6px; border-bottom: 1px solid #eceff3; vertical-align: top }
+  tr { break-inside: avoid }
+  .sev { display: inline-block; font-size: 7.5pt; font-weight: 700; padding: 1px 6px; border-radius: 4px; white-space: nowrap }
+  .b { background: #fde2e1; color: #a12a24 } .m { background: #fff1d6; color: #8a5a00 } .n { background: #e8edf3; color: #4a5a6e }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+  .pb { break-before: page }
+  .q { color: #555; font-style: italic }
+  .small { font-size: 8.6pt; color: #555 }
+</style>
+</head>
+<body><main>
+<p class="kicker">User research report · Uphao · Round 1</p>
+<h1>Uphao User Testing, Round 1: What Students Struggled With and What We Changed</h1>
+<p class="by"><b>Giang Pham</b> · Co-founder, Lead PM &amp; UX Researcher (moderator) · Sessions held October 2026</p>
+<p class="based">English summary of the team's Vietnamese testing notes. Participants are anonymized (P1–P4); quotes are translated.</p>
+<hr>
+
+<dl class="glance">
+  <dt>Product</dt><dd>Uphao, a free web app that helps Vietnamese students plan study-abroad applications: set a target, compare their current profile with it, and track tasks and deadlines</dd>
+  <dt>Goal</dt><dd>Find what blocks new users before launch: can they finish onboarding alone, understand the core ideas, complete the main tasks, and where do they get stuck?</dd>
+  <dt>Method</dt><dd>Moderated remote think-aloud sessions on Google Meet (45–60 min each), 6 scripted tasks, a Single Ease Question (SEQ, 1–7) after each task, a recommend score (1–10) and a debrief interview</dd>
+  <dt>Participants</dt><dd>4 users: two 12th graders applying to the U.S., a university student planning a master's in Europe, and a graduate considering a master's in France</dd>
+  <dt>Success bars</dt><dd>Task success ≥ 80% without help · SEQ ≥ 5.5 · 0–1 errors per task · themes counted when 2+ users hit them</dd>
+  <dd class="key">Users love the core idea, seeing the gap between where they are and where they need to be, but the "Target Profile" was misunderstood by 3 of 4 users. Fixing it became the #1 priority before launch.</dd>
+</dl>
+
+<div class="nums">
+  <div><b>4</b>moderated sessions</div>
+  <div><b>19</b>findings logged</div>
+  <div><b>1 + 12</b>blocker + major issues</div>
+  <div><b>8 / 10</b>recommend score (2 users)</div>
+</div>
+
+<h2>Key insights</h2>
+<ul>
+  <li><b>The Target Profile was read as "my own profile" (3/4 users).</b> Users typed their own GPA and activities into it. One user was "completely lost" and rated the task 4/7.</li>
+  <li><b>The app asked for data users don't have (4/4).</b> Everyone got stuck on minimum GPA, subject GPAs, language scores, rankings and scholarship requirements, because many schools don't publish them.</li>
+  <li><b>Nobody read the long guides (3/4).</b> Users skimmed headings, clicked ahead, then got confused at the step where they had to fill something in.</li>
+  <li><b>The app fits grades 9–11 best, and none of the testers were in that group.</b> Three were late in the process and found the early steps unnecessary. The line we heard most: <span class="q">"If I'd had this last year, I would have really needed it."</span></li>
+  <li><b>Users don't open the app daily.</b> They come back when something in their application changes, and keep their calendar in Google Calendar or on their phone.</li>
+  <li><b>What users actually want:</b> a switch between "My Profile" (what I have) and "Target Profile" (what I need) for each school. One user picked this as the most useful feature because their goals were scattered across Google Docs and notebooks.</li>
+</ul>
+
+<h2>Answers to the four test goals</h2>
+<table>
+  <tr><th style="width:30%">Question</th><th>Answer</th></tr>
+  <tr><td>Can a new user finish onboarding alone?</td><td>Mostly yes, with one blocker: a user filled in every field but couldn't sign up by email, only with Google. Smaller snags: "current school level" was read two ways; a required language certificate didn't fit users with two or none; an illustration covered a question; "Save" vs. "Next" was confusing.</td></tr>
+  <tr><td>Do users understand the core concepts?</td><td>Not yet. Profile vs. Target was the main gap. How steps unlock and what "Mark as done" does were unclear (3 users). Opinions on the streak were split, and a broken progress widget made one user think their profile was empty.</td></tr>
+  <tr><td>Can users complete the main tasks?</td><td>All 4 added a target school, but had to guess at many fields. Adding a certificate needed help or was hard to find for 3 of 4. Tasks and sub-tasks were confusing (start vs. end dates, where to add a sub-task).</td></tr>
+  <tr><td>Where do users get stuck or give up?</td><td>Filling in a target school, because it asks for too much detail: the Target Profile, the long target-school form, and the guides that late-stage users skipped entirely.</td></tr>
+</table>
+
+<div class="two">
+<div>
+<h2>Task ease (SEQ, 1–7; bar ≥ 5.5)</h2>
+<table>
+  <tr><th>Task</th><th>P3</th><th>P4</th></tr>
+  <tr><td>Onboarding</td><td>7</td><td>–</td></tr>
+  <tr><td>Create a target school</td><td>6</td><td><b style="color:#a12a24">4</b></td></tr>
+  <tr><td>Dashboard / home</td><td><b style="color:#a12a24">5</b></td><td>–</td></tr>
+  <tr><td>Target-school page</td><td>6</td><td>–</td></tr>
+  <tr><td>Sidebar</td><td>7</td><td>–</td></tr>
+  <tr><td>Update progress</td><td>–</td><td>6</td></tr>
+</table>
+<p class="small">SEQ was recorded for only two sessions. Profile-vs-Target and certificate tasks needed moderator help, so both fell below the 80% success bar.</p>
+</div>
+<div>
+<h2>Findings by severity</h2>
+<figure style="margin-top:4px">
+<svg viewBox="0 0 320 120" role="img" aria-label="Findings by severity: 1 blocker, 12 major, 6 minor">
+  <text x="70" y="27" text-anchor="end" font-size="11" fill="#333">Blocker</text>
+  <rect x="78" y="14" width="18" height="18" rx="3" fill="#d9534f"/><text x="102" y="27" font-size="11" fill="#333">1</text>
+  <text x="70" y="62" text-anchor="end" font-size="11" fill="#333">Major</text>
+  <rect x="78" y="49" width="216" height="18" rx="3" fill="#f0a830"/><text x="300" y="62" font-size="11" fill="#333">12</text>
+  <text x="70" y="97" text-anchor="end" font-size="11" fill="#333">Minor</text>
+  <rect x="78" y="84" width="108" height="18" rx="3" fill="#9aa8b8"/><text x="192" y="97" font-size="11" fill="#333">6</text>
+</svg>
+<figcaption>19 findings ranked by severity × number of users affected, plus 8 bugs.</figcaption>
+</figure>
+</div>
+</div>
+
+<h2 class="pb">All findings</h2>
+<table>
+  <tr><th style="width:6%">ID</th><th style="width:38%">Finding</th><th style="width:9%">Users</th><th style="width:9%">Severity</th><th>Recommended fix</th></tr>
+  <tr><td>F-01</td><td>Target Profile read as the user's own profile; users entered their own GPA and activities, or got lost</td><td>3/4</td><td><span class="sev b">Blocker</span></td><td>Rename (e.g., "Sample admitted profile"), add one line explaining it, show an example</td></tr>
+  <tr><td>F-02</td><td>Target Profile too detailed; showing every field made users think they had to fill all of them</td><td>3/4</td><td><span class="sev m">Major</span></td><td>Keep only general fields, collapse sections, mark fields optional</td></tr>
+  <tr><td>F-03</td><td>Late-stage users found early steps unnecessary but didn't know they could skip them</td><td>3/4</td><td><span class="sev m">Major</span></td><td>Route by stage at onboarding; allow "already done / skip" on each step; import an existing school list</td></tr>
+  <tr><td>F-04</td><td>Users didn't read the guides, only skimmed headings</td><td>3/4</td><td><span class="sev m">Major</span></td><td>Big headings with collapsible detail, split by step, key point first</td></tr>
+  <tr><td>F-05</td><td>How steps unlock and what "Mark as done" does were unclear</td><td>3/4</td><td><span class="sev m">Major</span></td><td>Explain what unlocks next; allow partial completion; show a mini checklist</td></tr>
+  <tr><td>F-06</td><td>Target-school form asked for data users don't have (minimum GPA, subject GPAs, rankings, scholarship GPA)</td><td>4/4</td><td><span class="sev m">Major</span></td><td>Make fields optional with "not required / don't know"; drop ranking year and subject GPA</td></tr>
+  <tr><td>F-07</td><td>Finance section unclear: currency, total-cost formula, hidden budget field, meaning of "ability to pay"</td><td>4/4</td><td><span class="sev m">Major</span></td><td>Put currency first, show the formula, separate input from guide, define terms</td></tr>
+  <tr><td>F-08</td><td>Scholarship section repeated the program section and didn't fit real cases (lump sums, % of tuition, need-blind)</td><td>3/4</td><td><span class="sev m">Major</span></td><td>Make optional; accept an amount or a %; add "applied together with admission"</td></tr>
+  <tr><td>F-09</td><td>Longlist/shortlist box: unclear what to paste and where it shows up</td><td>3/4</td><td><span class="sev m">Major</span></td><td>Replace the free-text box with a structured school list</td></tr>
+  <tr><td>F-10</td><td>No way to see several schools at once</td><td>2/4</td><td><span class="sev m">Major</span></td><td>A comparison table of schools (deadline, cost, requirements, status)</td></tr>
+  <tr><td>F-11</td><td>Creating tasks was confusing: where to add sub-tasks, start vs. end dates</td><td>3/4</td><td><span class="sev m">Major</span></td><td>"+ sub-task" under each task; label "Start / Deadline"; short task guide</td></tr>
+  <tr><td>F-12</td><td>Hard to find where to update certificates; two places both named "Personal profile"</td><td>3/4</td><td><span class="sev m">Major</span></td><td>Rename one; add an "Update scores" shortcut on the dashboard</td></tr>
+  <tr><td>F-13</td><td>Users don't open the app daily; calendars live in Google or on the phone</td><td>3/4</td><td><span class="sev m">Major</span></td><td>Push reminders, Google Calendar sync, rethink the daily streak</td></tr>
+  <tr><td>F-14</td><td>"Departure journal" purpose unclear (though two users liked it)</td><td>3/4</td><td><span class="sev n">Minor</span></td><td>Add one line on why; show it again on the dashboard</td></tr>
+  <tr><td>F-15</td><td>Activity entry: wrong categories, one award per category, slow deletion</td><td>2/4</td><td><span class="sev n">Minor</span></td><td>Auto-tag categories, allow multiple entries, bulk delete</td></tr>
+  <tr><td>F-16</td><td>Wording: unfamiliar terms ("stipend"), mixed forms of address, buttons mixing Vietnamese and English</td><td>4/4</td><td><span class="sev n">Minor</span></td><td>Vietnamese first with English in brackets; one form of address</td></tr>
+  <tr><td>F-17</td><td>Dashboard colors inconsistent</td><td>1/4</td><td><span class="sev n">Minor</span></td><td>One urgency scale with a color legend</td></tr>
+  <tr><td>F-18</td><td>Visual design not distinctive enough</td><td>2/4</td><td><span class="sev n">Minor</span></td><td>Visual refresh; add a roadmap view</td></tr>
+  <tr><td>F-19</td><td>Edge cases: multi-school programs (Erasmus), several majors at one school, which year's deadline</td><td>1/4</td><td><span class="sev n">Minor</span></td><td>Field hints; allow multiple programs</td></tr>
+</table>
+
+<h2>Bugs to fix first</h2>
+<ul>
+  <li><b>Blocker:</b> email sign-up failed even with every field filled in; only Google sign-in worked.</li>
+  <li>Data entered in the Target Profile appeared in the user's own profile.</li>
+  <li>The home-page progress widget didn't update, so the profile looked empty.</li>
+  <li>An illustration covered question 3 in the departure journal; text wrapped badly in several form fields.</li>
+  <li>Certificates could be added but not deleted; the application link was required, so users without one got stuck.</li>
+</ul>
+
+<h2>Decisions after the debrief</h2>
+<table>
+  <tr><th style="width:40%">Problem from testing</th><th>Decision</th></tr>
+  <tr><td>Target Profile misunderstood, too many fields</td><td>Keep the Current Profile → Target Profile → Progress structure, but simplify it. Replace the "ideal applicant profile" with the student's core values and the school's criteria, compared side by side.</td></tr>
+  <tr><td>App asks for numbers schools don't publish</td><td>Students set their own targets (GPA, IELTS) from their research, ability and goals, instead of entering "school requirements".</td></tr>
+  <tr><td>Activities and essays too detailed</td><td>Tie activities and essays to core values to cut how much users must enter.</td></tr>
+  <tr><td>Late-stage users find early steps unnecessary</td><td>Route users with the existing onboarding questions, so each person sees only the steps for their stage.</td></tr>
+  <tr><td>Nobody reads long guides</td><td>Keep 1–2 sentences per step in the app; move detail into collapsible sections and a separate guide.</td></tr>
+  <tr><td>Onboarding too heavy</td><td>Let users move on without filling every field; shorten sign-up.</td></tr>
+</table>
+<p class="small">Long term, the same Current Profile → Target → Gap → Action plan → Progress loop could serve job, internship and fellowship applications. The team will expand only after the study-abroad product shows good usage.</p>
+
+<h2>What users liked and what they asked for</h2>
+<div class="two">
+<ul>
+  <li><b>The Profile/Target switch</b> and setting their own goals (picked as most useful by 2 users)</li>
+  <li><b>Deadline tracking</b> (most useful for 1 user)</li>
+  <li>The app <b>surfaced things they hadn't thought of</b>, and the school-criteria step opened up more options</li>
+  <li>The departure journal as an opening step (2 users)</li>
+</ul>
+<ul>
+  <li>A table to compare and manage many schools (2 users)</li>
+  <li>Connecting with mentors or past applicants in their field (2 users)</li>
+  <li>Sample admitted profiles per school or scholarship; a community of students applying to the same country</li>
+  <li>Push reminders; an English interface and dark mode; career and major-fit information</li>
+</ul>
+</div>
+
+<h2>Open questions and plan for round 2</h2>
+<ul>
+  <li><b>Who is Uphao for?</b> The guides suit students who haven't started; late-stage users need a management tool. Should there be two modes: a guided roadmap for grades 9–11 and a management mode for grade 12+?</li>
+  <li><b>What brings users back</b> in the months between milestones, if nobody opens the app daily?</li>
+  <li><b>How to make money</b> when the students who most need a free tool have the least to spend. Mentor matching could be the paid layer.</li>
+  <li><b>Round 2:</b> recruit 4–5 students in grades 10–11 who haven't started applying; retest the redesigned Target Profile with clear success criteria; record success, time, errors and SEQ for every task and a recommend score in every session; use clean test accounts with known bugs fixed; shorten sessions or let users pre-fill data.</li>
+</ul>
+
+<div class="take"><b>Takeaway</b>The value is real: students want to see the gap between where they are and where they need to be. The design asked too much, too early, from users who weren't the target group. Round 1 turned that into a ranked fix list and a sharper question for round 2: guided roadmap or management tool?</div>
+
+<footer><span>Uphao user testing, round 1 · English summary by Giang Pham</span><span>Participants anonymized</span></footer>
+</main></body>
+</html>

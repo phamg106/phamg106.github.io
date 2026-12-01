@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does speech recognition work for every child? · Research brief</title>
+<link rel="stylesheet" href="brief.css">
+<style>:root{--c:#c0582f}</style>
+</head><body><main>
+<p class="kicker">Research brief · Speech science &amp; responsible AI</p>
+<h1>Does speech recognition work for every child?</h1>
+<p class="by">Research brief by <b>Giang Pham</b> · RIDDLL, Waisman Center, UW–Madison · Summer 2026</p>
+<p class="based">Based on summer research mentored by Liz Ancel, PhD, and Audra Sterling, PhD. Results are preliminary and belong to the lab.</p>
+<hr>
+<div class="nums"><div><b>200+</b>daylong recordings audited</div><div><b>7,065</b>child utterances coded</div><div><b>60+</b>sessions coded</div><div><b>3 h → 30 min</b>per recording</div></div>
+<dl class="glance"><dt>Question</dt><dd>Where do automated speech and language measures disagree with human judgment for autistic children and children with Down syndrome or fragile X syndrome?</dd><dt>Design</dt><dd>A validity audit comparing automated LENA labels with careful human annotation, plus coding of examiner–child conversations</dd><dt>Data</dt><dd>Daylong home audio recorded by parents, clinical assessment recordings, and child language scores from two university sites</dd><dd class="key">Key finding: standard tools break down on neurodivergent children’s voices in ways general benchmarks miss.</dd></dl>
+<h2>Why it matters</h2>
+<p>Researchers and clinicians increasingly use automated tools to count words and conversational turns in children’s daily lives. Those numbers feed decisions about development and intervention. If the tools are less accurate for the children they are used to track, the decisions inherit that error.</p>
+<h2>What I did</h2>
+<ul>
+<li>Hand-annotated recordings in Praat as ground truth, and audited where the automated labels disagreed.</li>
+<li>Built a speaker-diarization pipeline with Whisper and Pyannote that prepares transcripts automatically, cutting processing from about 3 hours to 30 minutes per recording while humans keep the final say on child speech.</li>
+<li>Coded examiner–child interactions to reliability on a 9-code language scheme and helped revise it after flagging edge cases.</li>
+<li>Turned the audit into a benchmark the team now uses before approving model changes.</li>
+</ul>
+<h2>What we found</h2>
+<figure><div data-chart="asrUnconv"></div><figcaption>Unconventional language in fragile X syndrome vs. autism (descriptive).</figcaption></figure>
+<ul>
+<li><b>The automated system has blind spots</b> for autistic children and children with Down syndrome, so developers now know which gaps to close first.</li>
+<li><b>Unconventional language is common in both groups</b>, about 20% of utterances. Repeating conversational devices was the one code where groups clearly differed (6.7% vs. 13.8%).</li>
+<li><b>Vocal entrainment depends on language level.</b> Children with weaker expressive language tracked the adult’s pitch and loudness more closely.</li>
+</ul>
+<h2>Limits and next steps</h2>
+<ul>
+<li>Human annotation is slow and expensive, so automation handles preparation, not judgment.</li>
+<li>Home recordings are noisy, and families sometimes drifted from the set materials; we documented what actually happened rather than assuming the protocol held.</li>
+</ul>
+<div class="take"><b>Takeaway</b>Test technology on the people who will actually use it. A benchmark built from real users’ failures catches problems that general benchmarks miss.</div>
+<footer><span>Short version, simplified for a general audience. Research summary poster: research page of the portfolio.</span><span>Giang Pham · thaogiangphamm@gmail.com</span></footer>
+</main><script src="../charts.js"></script></body></html>

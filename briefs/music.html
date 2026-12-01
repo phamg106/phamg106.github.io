@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music and mental health: what a survey can and can’t tell us · Research brief</title>
+<link rel="stylesheet" href="brief.css">
+<style>:root{--c:#a2417a}</style>
+</head><body><main>
+<p class="kicker">Research brief · Health psychology · Survey analysis</p>
+<h1>Music and mental health: what a survey can and can’t tell us</h1>
+<p class="by"><b>Giang Pham</b> (lead analyst) and classmates · STAT 205, Lawrence University</p>
+<p class="based">Short version of the research blog <i>Tunes for the Soul: Exploring the Impact of Music Genres on Mental Health</i>.</p>
+<hr>
+<div class="nums"><div><b>16</b>genres rated</div><div><b>4</b>symptoms self-rated</div><div><b>0–10</b>symptom scale</div><div><b>R</b>tidyverse · ggplot2</div></div>
+<dl class="glance"><dt>Question</dt><dd>Is favorite genre related to anxiety, depression, insomnia and OCD? Does listening frequency, listening while working, or playing an instrument make a difference?</dd><dt>Data</dt><dd>A public online survey (Kaggle, collected by Catherine Rasgaitus): listening frequency for 16 genres, 0–10 self-ratings for four symptoms, and listening habits</dd><dt>Methods</dt><dd>Data wrangling in R, a composite symptom score, beeswarm plots by genre and context, a heatmap of perceived effects, and group comparisons</dd><dd class="key">Key finding: people said music helped, but their actual symptom scores looked about the same no matter how or how often they listened.</dd></dl>
+<h2>Why it matters</h2>
+<p>Music therapy uses music to support emotional and cognitive healing, and many people use music to manage how they feel. But “music helps me” is a self-perception. The question is whether it lines up with measured symptoms.</p>
+<h2>What we did</h2>
+<ul>
+<li>Cleaned and reshaped the survey data in R and built a composite symptom score.</li>
+<li>Plotted symptom scores by favorite genre, listening frequency, listening while working, and instrument playing.</li>
+<li>Mapped respondents’ perceived effect of music by genre.</li>
+</ul>
+<h2>What we found</h2>
+<figure><img src="../images/music-heatmap.jpg" alt="Perceived impact heatmap by genre"><figcaption>Perceived effect of music by favorite genre.</figcaption></figure>
+<ul>
+<li><b>Perceived benefit:</b> respondents said Lofi and Gospel helped across all four symptoms; Pop, Rock and video-game music had mixed or worsening effects.</li>
+<li><b>Measured symptoms:</b> scores were spread widely and looked similar at every listening frequency and in every context. Instrument players barely differed from non-players.</li>
+</ul>
+<h2>Limits and next steps</h2>
+<ul>
+<li><b>Sampling.</b> A self-selected online sample likely skews toward people interested in music and mental health, so results can’t be generalized without weighting.</li>
+<li><b>Measurement.</b> Single 0–10 items aren’t validated scales; the GAD-7 and PHQ-9 would make results comparable to other studies.</li>
+<li><b>Inference.</b> The next step is a regression controlling for age and listening hours, while staying honest that the data are cross-sectional.</li>
+</ul>
+<div class="take"><b>Takeaway</b>What people believe helps them and what their symptom scores show can tell different stories. Measure both.</div>
+<footer><span>Short version, simplified for a general audience. Full blog post: research page of the portfolio.</span><span>Giang Pham · thaogiangphamm@gmail.com</span></footer>
+</main><script src="../charts.js"></script></body></html>

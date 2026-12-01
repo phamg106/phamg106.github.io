@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Speech tools for every child · Research summary</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="poster.css"><style>:root{--c:#6a3fb5}.kpi b{font-size:26px}.kpi{padding:8px 12px}</style></head>
+<body><div class="poster">
+<header>
+  <div>
+    <h1>Do Speech and Language Tools Work for Every Child? Auditing Automated Measures for Autism, Down Syndrome and Fragile X</h1>
+    <div class="by"><b>Giang T. Pham</b> · RIDDLL, Waisman Center, UW–Madison · mentored by Liz Ancel, PhD, and Audra Sterling, PhD</div>
+  </div>
+  <div class="venue"><b>Summer research · 2026</b>Research summary<br>Lawrence–Waisman internship</div>
+</header>
+<div class="cols">
+  <div class="col">
+    <div class="box">
+      <h2>Problem</h2>
+      <p class="big">Children with developmental disabilities are often measured with tools built and tested on typically developing children.</p>
+      <p>If a measure is less accurate for these children, every decision built on it inherits the error: diagnosis, intervention planning, and coaching for parents.</p>
+    </div>
+    <div class="box">
+      <h2>Research questions</h2>
+      <ul>
+        <li><b>Validity.</b> Where do automated LENA speech labels disagree with expert human annotation, and does the gap differ by diagnosis?</li>
+        <li><b>Entrainment.</b> Do children adjust their pitch and loudness toward the examiner, and does that depend on language level?</li>
+        <li><b>Unconventional language.</b> How do autistic children and children with fragile X differ in unconventional language use?</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h2>Scale of the work</h2>
+      <div class="kpis">
+        <div class="kpi"><b>200+</b><span>daylong home recordings labeled</span></div>
+        <div class="kpi"><b>60+</b><span>examiner–child sessions coded</span></div>
+        <div class="kpi"><b>7,065</b><span>child utterances coded</span></div>
+        <div class="kpi"><b>3h → 30m</b><span>processing per recording</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="box">
+      <h2>Method · the annotation and audit pipeline I built</h2>
+      <div data-chart="asrPipeline"></div>
+      <p class="caption">Highlighted boxes are the steps I automated. Humans keep the final say on child speech, because that is what the audit compares against.</p>
+    </div>
+    <div class="box">
+      <h2>Finding · unconventional language</h2>
+      <div data-chart="asrUnconv"></div>
+      <p>About 1 in 5 utterances was unconventional in <b>both</b> groups. Repeating conversational devices was the only one of 9 codes where the groups clearly differed.</p>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="box">
+      <h2>Finding · vocal entrainment</h2>
+      <p>Children with <b>weaker expressive language</b> tracked the adult's pitch and loudness more closely. Children with stronger language were less pulled by the immediate acoustics, which may reflect more independent, content-driven speech.</p>
+    </div>
+    <div class="box">
+      <h2>Finding · where automation struggles</h2>
+      <p>Automated labels were less reliable for autistic children and children with Down syndrome, the very groups these tools are used to track. Human annotators used context (the family, the activity, the child's voice) to find the target child in noisy home audio. The algorithm has none of that context.</p>
+    </div>
+    <div class="box hi">
+      <h2>Implication for AI measurement</h2>
+      <p style="font-size:19px">Audit a measurement tool on the population it will be used for, before it drives decisions. Fairness is part of validity.</p>
+    </div>
+    <div class="box">
+      <h2>Methods &amp; tools</h2>
+      <p>Python · Whisper · Pyannote · Praat scripting · LENA · R · inter-rater reliability training · 9-code non-generative language scheme</p>
+    </div>
+  </div>
+</div>
+<footer><span>Summary of ongoing lab work. Results are preliminary and belong to RIDDLL.</span><span>Contact: thaogiangphamm@gmail.com</span></footer>
+</div>
+<script src="../charts.js"></script>
+</body></html>
